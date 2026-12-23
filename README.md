@@ -49,7 +49,7 @@
 │   ├── losses.py                                           # BCEOnlyLoss, CompoundSegLoss (BCE+Dice+FocalTversky), UniMatch BCE
 │   ├── trainers.py                                         # Supervised, Mean Teacher (NeurIPS'17), UniMatch (CVPR'23)
 │   └── evaluation.py                                       # Bootstrap CIs, Swin Grad-CAM, MC Dropout Uncertainty & ECE
-├── 152120221054_Nisanur_Pehlivan_Final_Project.ipynb       # Complete executed Jupyter Notebook with all outputs & figures
+├── 152120221054_152120231100_Deep_Learning_Project.ipynb   # Complete executed Jupyter Notebook with all outputs & figures
 ├── figures/                                                # High-resolution publication figures (fig01–fig09) & architecture diagram
 ├── experiment_results.json                                 # Verified quantitative metrics across all 8 models
 ├── requirements.txt
