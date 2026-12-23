@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kvasir-SEG · Endoscopy Segmentation Viewer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M6.5 10H13.5M10 6.5V13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-title">Endoscopy Segmentation Viewer</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">Kvasir-SEG</span>
+    </div>
+
+    <nav class="view-tabs" role="tablist" aria-label="Viewport mode">
+      <button type="button" class="tab is-active" role="tab" aria-selected="true" data-view="overlay">Overlay</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-view="mask">Mask</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-view="uncertainty">Uncertainty</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-view="gradcam">Grad-CAM</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-view="quad">4-Panel</button>
+    </nav>
+
+    <div class="device-pill" id="device-pill" title="Active compute device">
+      <span class="status-dot"></span>
+      <span id="device-label">Connecting…</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="inspector" aria-label="Controls and measurements">
+      <section class="panel-section">
+        <h2 class="section-label">Input Frame</h2>
+
+        <label class="dropzone" id="dropzone" for="file-input">
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
+          <span class="dropzone-main" id="dropzone-title">Choose frame or drop image</span>
+          <span class="dropzone-hint">JPEG or PNG · resized to 256×256</span>
+        </label>
+
+        <div class="field">
+          <label class="field-label" for="sample-select">Held-out test sample</label>
+          <select id="sample-select" class="select-input"></select>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-label">Model Configuration</h2>
+
+        <div class="field">
+          <label class="field-label" for="model-select">Checkpoint</label>
+          <select id="model-select" class="select-input"></select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">MC Dropout passes</span>
+          <div class="seg-group" role="radiogroup" aria-label="MC Dropout passes">
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-mc="1">1× Fast</button>
+            <button type="button" class="seg-btn is-active" role="radio" aria-checked="true" data-mc="8">8×</button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-mc="15">15×</button>
+          </div>
+        </div>
+
+        <div class="inline-error" id="inline-error" role="alert" hidden></div>
+      </section>
+
+      <section class="panel-section metrics-section" aria-live="polite">
+        <div class="section-head">
+          <h2 class="section-label">Readout</h2>
+          <span class="triage-badge" id="triage-badge" hidden>—</span>
+        </div>
+
+        <dl class="metric-list">
+          <div class="metric-row">
+            <dt>Predicted area</dt>
+            <dd class="mono" id="m-area">—</dd>
+          </div>
+          <div class="metric-row">
+            <dt>Uncertainty score</dt>
+            <dd class="mono" id="m-unc">—</dd>
+          </div>
+          <div class="metric-row">
+            <dt>Inference time</dt>
+            <dd class="mono" id="m-latency">—</dd>
+          </div>
+        </dl>
+
+        <div class="gt-block" id="gt-block" hidden>
+          <div class="gt-divider">Expert Mask Evaluation</div>
+          <dl class="metric-list">
+            <div class="metric-row">
+              <dt>Dice (DSC)</dt>
+              <dd class="mono strong" id="m-dice">—</dd>
+            </div>
+            <div class="metric-row">
+              <dt>IoU (Jaccard)</dt>
+              <dd class="mono" id="m-iou">—</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Precision / Recall</dt>
+              <dd class="mono" id="m-pr">—</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </aside>
+
+    <section class="viewport-area">
+      <div class="canvas-stage" id="canvas-stage">
+        <div class="single-view" id="single-view">
+          <div class="frame-shell">
+            <canvas id="main-canvas" width="512" height="512" aria-label="Segmentation viewport"></canvas>
+            <div class="loading-bar" id="loading-bar" hidden>Running inference…</div>
+          </div>
+          <div class="legend-strip" id="legend-strip">
+            <span class="legend-item" id="legend-pred"><i class="swatch swatch-pred"></i>Predicted contour</span>
+            <span class="legend-item" id="legend-gt" hidden><i class="swatch swatch-gt"></i>Expert GT contour</span>
+            <span class="legend-caption mono" id="frame-caption">Loading…</span>
+          </div>
+        </div>
+
+        <div class="quad-view" id="quad-view" hidden>
+          <figure class="quad-cell">
+            <canvas id="q-input" width="256" height="256"></canvas>
+            <figcaption>Original Frame</figcaption>
+          </figure>
+          <figure class="quad-cell">
+            <canvas id="q-overlay" width="256" height="256"></canvas>
+            <figcaption>Segmentation Overlay</figcaption>
+          </figure>
+          <figure class="quad-cell">
+            <canvas id="q-uncertainty" width="256" height="256"></canvas>
+            <figcaption id="q-unc-caption">Predictive Entropy (8× MC)</figcaption>
+          </figure>
+          <figure class="quad-cell">
+            <canvas id="q-gradcam" width="256" height="256"></canvas>
+            <figcaption>Grad-CAM Focus</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="toolbar">
+        <div class="toolbar-controls">
+          <label class="slider-control" id="thresh-wrap">
+            <span>Threshold</span>
+            <input type="range" id="thresh-slider" min="0.10" max="0.90" step="0.02" value="0.50" />
+            <output class="mono" id="thresh-val">0.50</output>
+          </label>
+
+          <label class="slider-control" id="opacity-wrap">
+            <span>Overlay</span>
+            <input type="range" id="opacity-slider" min="0" max="85" step="5" value="35" />
+            <output class="mono" id="opacity-val">35%</output>
+          </label>
+
+          <label class="check-control" id="gt-toggle-wrap" hidden>
+            <input type="checkbox" id="gt-toggle" checked />
+            <span>Expert GT contour</span>
+          </label>
+
+          <div class="scale-legend" id="scale-legend" hidden>
+            <span>Low</span>
+            <span class="scale-bar" id="scale-bar"></span>
+            <span id="scale-max-label">High</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" id="export-btn" disabled>Export Mask PNG</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

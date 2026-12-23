@@ -1,0 +1,290 @@
+{
+  "test_results": [
+    {
+      "Model": "Scratch U-Net (20% L)",
+      "Dice": 0.6483,
+      "Dice 95% CI": "[0.6018, 0.6926]",
+      "IoU": 0.5378,
+      "Precision": 0.7098,
+      "Recall": 0.7274,
+      "Params (M)": 7.85,
+      "Latency (ms)": 5.75,
+      "FPS": 174.0,
+      "Train (s)": 280.7
+    },
+    {
+      "Model": "Attn-ResUNet BCE (20% L)",
+      "Dice": 0.8746,
+      "Dice 95% CI": "[0.8449, 0.9003]",
+      "IoU": 0.8071,
+      "Precision": 0.8922,
+      "Recall": 0.9059,
+      "Params (M)": 24.62,
+      "Latency (ms)": 10.02,
+      "FPS": 99.8,
+      "Train (s)": 246.1
+    },
+    {
+      "Model": "Attn-ResUNet Sup (20% L)",
+      "Dice": 0.8782,
+      "Dice 95% CI": "[0.8498, 0.9027]",
+      "IoU": 0.8117,
+      "Precision": 0.8876,
+      "Recall": 0.9165,
+      "Params (M)": 24.62,
+      "Latency (ms)": 8.12,
+      "FPS": 123.1,
+      "Train (s)": 241.1
+    },
+    {
+      "Model": "Mean Teacher ResUNet (20%L+80%U)",
+      "Dice": 0.8669,
+      "Dice 95% CI": "[0.8406, 0.8913]",
+      "IoU": 0.7935,
+      "Precision": 0.8591,
+      "Recall": 0.9272,
+      "Params (M)": 24.62,
+      "Latency (ms)": 8.57,
+      "FPS": 116.6,
+      "Train (s)": 588.6
+    },
+    {
+      "Model": "Oracle Attn-ResUNet (100% L)",
+      "Dice": 0.8825,
+      "Dice 95% CI": "[0.8526, 0.9082]",
+      "IoU": 0.8204,
+      "Precision": 0.9029,
+      "Recall": 0.9093,
+      "Params (M)": 24.62,
+      "Latency (ms)": 11.92,
+      "FPS": 83.9,
+      "Train (s)": 502.2
+    },
+    {
+      "Model": "UniMatch ResUNet (20%L+80%U)",
+      "Dice": 0.8846,
+      "Dice 95% CI": "[0.8592, 0.9054]",
+      "IoU": 0.8166,
+      "Precision": 0.8946,
+      "Recall": 0.9125,
+      "Params (M)": 24.62,
+      "Latency (ms)": 12.37,
+      "FPS": 80.8,
+      "Train (s)": 901.2
+    },
+    {
+      "Model": "Attn-SwinUNet Sup (20% L)",
+      "Dice": 0.8945,
+      "Dice 95% CI": "[0.8723, 0.9144]",
+      "IoU": 0.8312,
+      "Precision": 0.902,
+      "Recall": 0.9202,
+      "Params (M)": 31.3,
+      "Latency (ms)": 64.85,
+      "FPS": 15.4,
+      "Train (s)": 362.8
+    },
+    {
+      "Model": "UniMatch Swin-Tiny (20%L+80%U)",
+      "Dice": 0.9069,
+      "Dice 95% CI": "[0.8848, 0.9265]",
+      "IoU": 0.8501,
+      "Precision": 0.9271,
+      "Recall": 0.9178,
+      "Params (M)": 31.3,
+      "Latency (ms)": 24.53,
+      "FPS": 40.8,
+      "Train (s)": 1427.7
+    }
+  ],
+  "significance": {
+    "unimatch_vs_mt_cnn": {
+      "delta_mean": 0.01775696501135826,
+      "delta_median": 0.0023314058780670166,
+      "p_value": 0.0058645928837714025
+    },
+    "unimatch_vs_sup_cnn": {
+      "delta_mean": 0.00642338627949357,
+      "delta_median": -0.00018906593322753906,
+      "p_value": 0.8105398318086843
+    },
+    "swin_vs_resnet_sup": {
+      "delta_mean": 0.016350558027625084,
+      "delta_median": 0.0011490881443023682,
+      "p_value": 0.16076926993460594
+    },
+    "unimatch_vs_sup_swin": {
+      "delta_mean": 0.012302162125706673,
+      "delta_median": 0.004446446895599365,
+      "p_value": 6.406145051648017e-05
+    },
+    "unimatch_swin_vs_oracle_cnn": {
+      "delta_mean": 0.024342136457562447,
+      "delta_median": 0.0035020112991333008,
+      "p_value": 0.016366052628047353
+    }
+  },
+  "slice_results": [
+    {
+      "Model": "Scratch U-Net (20% L)",
+      "Small (<5%) Dice": 0.3716,
+      "Small (<5%) IoU": 0.2876,
+      "Medium (5-15%) Dice": 0.717,
+      "Medium (5-15%) IoU": 0.5979,
+      "Large (>15%) Dice": 0.7317,
+      "Large (>15%) IoU": 0.6158
+    },
+    {
+      "Model": "Attn-ResUNet BCE (20% L)",
+      "Small (<5%) Dice": 0.7836,
+      "Small (<5%) IoU": 0.7095,
+      "Medium (5-15%) Dice": 0.8998,
+      "Medium (5-15%) IoU": 0.837,
+      "Large (>15%) Dice": 0.8986,
+      "Large (>15%) IoU": 0.829
+    },
+    {
+      "Model": "Attn-ResUNet Sup (20% L)",
+      "Small (<5%) Dice": 0.8081,
+      "Small (<5%) IoU": 0.7322,
+      "Medium (5-15%) Dice": 0.9038,
+      "Medium (5-15%) IoU": 0.845,
+      "Large (>15%) Dice": 0.8885,
+      "Large (>15%) IoU": 0.8178
+    },
+    {
+      "Model": "Mean Teacher ResUNet (20%L+80%U)",
+      "Small (<5%) Dice": 0.8308,
+      "Small (<5%) IoU": 0.7552,
+      "Medium (5-15%) Dice": 0.8697,
+      "Medium (5-15%) IoU": 0.8006,
+      "Large (>15%) Dice": 0.8858,
+      "Large (>15%) IoU": 0.8083
+    },
+    {
+      "Model": "Oracle Attn-ResUNet (100% L)",
+      "Small (<5%) Dice": 0.8348,
+      "Small (<5%) IoU": 0.7668,
+      "Medium (5-15%) Dice": 0.8854,
+      "Medium (5-15%) IoU": 0.8261,
+      "Large (>15%) Dice": 0.9086,
+      "Large (>15%) IoU": 0.8466
+    },
+    {
+      "Model": "UniMatch ResUNet (20%L+80%U)",
+      "Small (<5%) Dice": 0.8483,
+      "Small (<5%) IoU": 0.7771,
+      "Medium (5-15%) Dice": 0.9034,
+      "Medium (5-15%) IoU": 0.8436,
+      "Large (>15%) Dice": 0.8827,
+      "Large (>15%) IoU": 0.8059
+    },
+    {
+      "Model": "Attn-SwinUNet Sup (20% L)",
+      "Small (<5%) Dice": 0.866,
+      "Small (<5%) IoU": 0.7893,
+      "Medium (5-15%) Dice": 0.9118,
+      "Medium (5-15%) IoU": 0.8587,
+      "Large (>15%) Dice": 0.8898,
+      "Large (>15%) IoU": 0.8212
+    },
+    {
+      "Model": "UniMatch Swin-Tiny (20%L+80%U)",
+      "Small (<5%) Dice": 0.8587,
+      "Small (<5%) IoU": 0.7868,
+      "Medium (5-15%) Dice": 0.9258,
+      "Medium (5-15%) IoU": 0.8773,
+      "Large (>15%) Dice": 0.9122,
+      "Large (>15%) IoU": 0.854
+    }
+  ],
+  "xai": {
+    "att_focus_ratio": 0.9,
+    "cam_focus_ratio": 47.11
+  },
+  "uncertainty": {
+    "mc_passes": 15,
+    "mc_elapsed_s": 17.6,
+    "mc_dice": 0.9065,
+    "spearman_r": 0.4309,
+    "spearman_p": 3.7073673137638205e-08,
+    "pearson_r": 0.6702,
+    "ece": 0.0119,
+    "selective_cov_100": 0.9065,
+    "selective_cov_80": 0.9402,
+    "selective_cov_60": 0.9426,
+    "boundary_entropy": 0.2324,
+    "core_entropy": 0.0419,
+    "boundary_core_ratio": 5.54,
+    "worst_3_dices": [
+      0.1379,
+      0.2503,
+      0.3484
+    ],
+    "worst_3_uncs": [
+      10.51,
+      1.97,
+      9.86
+    ],
+    "best_3_dices": [
+      0.989,
+      0.9883,
+      0.9863
+    ],
+    "best_3_uncs": [
+      0.13,
+      0.18,
+      0.17
+    ]
+  },
+  "train_meta": {
+    "Exp1_UNet_Scratch_20%": {
+      "best_val_dice": 0.6597,
+      "best_epoch": 31,
+      "train_time_s": 280.7,
+      "ckpt": "exp1_unet_scratch_20.pt"
+    },
+    "Exp2_AttnResUNet_BCE_20%": {
+      "best_val_dice": 0.8466,
+      "best_epoch": 30,
+      "train_time_s": 246.1,
+      "ckpt": "exp2_attnresunet_bce_20.pt"
+    },
+    "Exp3_AttnResUNet_Sup_20%": {
+      "best_val_dice": 0.8545,
+      "best_epoch": 34,
+      "train_time_s": 241.1,
+      "ckpt": "exp3_attnresunet_sup_20.pt"
+    },
+    "Exp4_MeanTeacher_ResUNet": {
+      "best_val_dice": 0.8634,
+      "best_epoch": 26,
+      "train_time_s": 588.6,
+      "ckpt": "exp4_meanteacher_20L_80U.pt"
+    },
+    "Exp5_Oracle_ResUNet_100%": {
+      "best_val_dice": 0.8872,
+      "best_epoch": 19,
+      "train_time_s": 502.2,
+      "ckpt": "exp5_attnresunet_oracle_100.pt"
+    },
+    "Exp6_UniMatch_ResUNet": {
+      "best_val_dice": 0.8630930781364441,
+      "best_epoch": 25,
+      "train_time_s": 901.1539571285248,
+      "ckpt": "exp6_unimatch_resunet_20L_80U.pt"
+    },
+    "Exp7_AttnSwinUNet_Sup_20%": {
+      "best_val_dice": 0.880020260810852,
+      "best_epoch": 21,
+      "train_time_s": 362.80686140060425,
+      "ckpt": "exp7_attnswinunet_sup_20.pt"
+    },
+    "Exp8_UniMatch_SwinUNet": {
+      "best_val_dice": 0.8952911496162415,
+      "best_epoch": 30,
+      "train_time_s": 1427.6831209659576,
+      "ckpt": "exp8_unimatch_swinunet_20L_80U.pt"
+    }
+  }
+}
